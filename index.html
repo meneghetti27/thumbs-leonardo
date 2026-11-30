@@ -190,7 +190,7 @@ async function idbDel(id) { try { const db = await idb(); db.transaction("poses"
 const SLANT_TOP = 880, SLANT_BOT = 740;   // diagonal between photo and Leonardo's panel
 const PANELS = {
   cinza: ["#e2e2e2", "#c4c4c4", "rgba(242,101,34,A)"],
-  vermelho: ["#d81f26", "#7d0d10", "rgba(255,255,255,A)"],
+  vermelho: ["#e30613", "#a5000c", "rgba(255,255,255,A)"],
   azul: ["#1f7fd1", "#0b2f5c", "rgba(255,255,255,A)"],
   preto: ["#3a3a3a", "#0d0d0d", "rgba(242,101,34,A)"]
 };
@@ -204,10 +204,11 @@ function drawPanel() {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // orange tint growing toward the bottom, next to the diagonal bar
   const o = ctx.createLinearGradient(0, 0, 0, H);
-  o.addColorStop(0, "rgba(242,101,34,0)"); o.addColorStop(.55, "rgba(242,101,34,.12)"); o.addColorStop(1, "rgba(242,101,34,.35)");
+  const red = state.panel === "vermelho";
+  o.addColorStop(0, "rgba(255,98,0,0)"); o.addColorStop(.55, `rgba(255,98,0,${red ? .06 : .28})`); o.addColorStop(1, `rgba(255,98,0,${red ? .18 : .75})`);
   ctx.fillStyle = o; ctx.fillRect(0, 0, W, H);
   // fine diagonal stripes ////
-  ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2.5;
+  ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${red ? .1 : .2})`; ctx.lineWidth = 2.5;
   for (let i = 0; i < W + H; i += 9) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - H, H); ctx.stroke(); }
   ctx.restore();
   // faint square "X" marks like the channel's set
