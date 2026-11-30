@@ -205,10 +205,10 @@ function drawPanel() {
   // orange tint growing toward the bottom, next to the diagonal bar
   const o = ctx.createLinearGradient(0, 0, 0, H);
   const red = state.panel === "vermelho";
-  o.addColorStop(0, "rgba(255,98,0,0)"); o.addColorStop(.55, `rgba(255,98,0,${red ? .06 : .28})`); o.addColorStop(1, `rgba(255,98,0,${red ? .18 : .75})`);
+  o.addColorStop(0, "rgba(255,90,0,0)"); o.addColorStop(.55, `rgba(255,90,0,${red ? .06 : .4})`); o.addColorStop(1, `rgba(255,90,0,${red ? .18 : .92})`);
   ctx.fillStyle = o; ctx.fillRect(0, 0, W, H);
   // fine diagonal stripes ////
-  ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${red ? .1 : .2})`; ctx.lineWidth = 2.5;
+  ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${red ? .1 : .16})`; ctx.lineWidth = 2.5;
   for (let i = 0; i < W + H; i += 9) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - H, H); ctx.stroke(); }
   ctx.restore();
   // faint square "X" marks like the channel's set
